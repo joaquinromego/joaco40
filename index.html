@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 07: Informe Completo</title>
+    <style>
+        body { font-family: 'Consolas', monospace; margin: 30px; background-color: #e9ecef; color: #343a40; }
+        .container { 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 15px rgba(0,0,0,0.2); 
+            /* AJUSTE CLAVE: Ancho más pequeño y centrado */
+            max-width: 650px; /* Un poco más ancho para el informe */
+            margin: 0 auto;
+        }
+        h1 { color: #007bff; border-bottom: 3px double #007bff; padding-bottom: 10px; margin-bottom: 25px; text-align: center; }
+        .array-info { background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 10px; margin-bottom: 20px; font-weight: bold; }
+        button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; transition: background-color 0.3s; }
+        button:hover { background-color: #218838; }
+        .informe { margin-top: 25px; padding: 20px; border: 3px solid #28a745; border-radius: 10px; background-color: #e9f7ef; }
+        h2 { color: #28a745; margin-bottom: 15px; }
+        .item { line-height: 1.8; border-bottom: 1px dotted #ccc; padding-bottom: 5px; }
+        .resaltado { font-weight: bold; color: #dc3545; }
+        .resaltado-suma { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EJERCICIO 07: INFORME COMPLETO (UN SOLO RECORRIDO)</h1>
+        <div class="array-info">Array de Ejemplo: [15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</div>
+
+        <button onclick="ejecutarEjercicio07()">Generar Informe</button>
+
+        <div id="output-ej07" class="informe">
+            <h2>Informe Final del Array</h2>
+            </div>
+    </div>
+
+    <script>
+        function ejecutarEjercicio07() {
+            const miArray = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+            const outputElement = document.getElementById('output-ej07');
+            
+            // Inicialización de variables con el primer elemento
+            let mayor = miArray[0];
+            let menor = miArray[0];
+            let posMayor = 0;
+            let posMenor = 0;
+            let sumaPares = 0;
+            let sumaImpares = 0;
+            let sumaTotal = 0; 
+
+            // Recorrido único
+            for (let i = 0; i < miArray.length; i++) {
+                const valor = miArray[i];
+
+                sumaTotal += valor;
+
+                if (valor > mayor) {
+                    mayor = valor;
+                    posMayor = i;
+                }
+
+                if (valor < menor) {
+                    menor = valor;
+                    posMenor = i;
+                }
+
+                if (valor % 2 === 0) {
+                    sumaPares += valor;
+                } else {
+                    sumaImpares += valor;
+                }
+            }
+
+            // Generar el informe final
+            outputElement.innerHTML = `
+                <h2>Informe Final del Array</h2>
+                <p class="item">Mayor valor: <span class="resaltado">${mayor}</span> (Posición/Índice: ${posMayor})</p>
+                <p class="item">Menor valor: <span class="resaltado">${menor}</span> (Posición/Índice: ${posMenor})</p>
+                <p class="item">Suma de Pares: <span class="resaltado-suma">${sumaPares}</span></p>
+                <p class="item">Suma de Impares: <span class="resaltado-suma">${sumaImpares}</span></p>
+                <p class="item"><strong>Suma Total del Array:</strong> <span class="resaltado-suma" style="font-size: 1.2em;">${sumaTotal}</span></p>
+            `;
+        }
+    </script>
+</body>
+</html>
